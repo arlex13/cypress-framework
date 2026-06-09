@@ -41,6 +41,48 @@ cypress/
 El flujo es: **test → comando personalizado → Page Object → selector**. Cada capa tiene
 una sola responsabilidad.
 
+## Arquitectura visual
+
+### Capas del Page Object Model
+
+```mermaid
+flowchart TD
+    TEST["Test spec<br/>(login.cy.js, inventory.cy.js)"]
+    CMD["Comando personalizado<br/>cy.loginAs()"]
+    PO["Page Objects<br/>LoginPage · InventoryPage"]
+    BASE["BasePage<br/>(clase base / herencia)"]
+    SEL["Selectores del DOM<br/>data-test=..."]
+    TEST --> CMD
+    CMD --> PO
+    PO --> BASE
+    PO --> SEL
+```
+
+### Herencia de clases
+
+```mermaid
+classDiagram
+    class BasePage {
+        +visit(path)
+        +getTitle()
+    }
+    class LoginPage {
+        +elements
+        +fillUsername(value)
+        +fillPassword(value)
+        +submit()
+        +getError()
+    }
+    class InventoryPage {
+        +elements
+        +sortBy(value)
+        +addProduct(id)
+        +getItemCount()
+    }
+    BasePage <|-- LoginPage
+    BasePage <|-- InventoryPage
+```
+
 ## Cómo ejecutar
 
 ```bash
