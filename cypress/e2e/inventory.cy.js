@@ -19,9 +19,4 @@ describe("Inventario con Page Object Model", () => {
       expect(precios).to.deep.equal([...precios].sort((a, b) => b - a));
     });
   });
-
-  it("añade un producto y actualiza el badge", () => {
-    inventoryPage.addProduct("sauce-labs-backpack");
-    inventoryPage.elements.cartBadge().should("have.text", "1");
-  });
 });

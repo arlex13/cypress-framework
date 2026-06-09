@@ -26,7 +26,8 @@ manteniendo los tests legibles, mantenibles y desacoplados de la UI.
 cypress/
 ├── e2e/
 │   ├── login.cy.js
-│   └── inventory.cy.js
+│   ├── inventory.cy.js
+│   └── cart.cy.js
 ├── support/
 │   ├── pages/
 │   │   ├── BasePage.js        # Clase base (herencia)
