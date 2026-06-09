@@ -1,0 +1,15 @@
+{
+  "name": "cypress-framework",
+  "version": "1.0.0",
+  "description": "Advanced Cypress testing architecture using the Page Object Model pattern.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  },
+  "keywords": ["cypress", "page-object-model", "test-framework", "qa", "architecture"],
+  "author": "Wilson Alexander Caal Pacay",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^13.13.0"
+  }
+}
